@@ -1,6 +1,6 @@
 ## Mustachio, In a Nutshell
 
-**Mustachio is a an extremely lightweight language for creating templated text content. Mustachio has its roots with Mustache.js, but includes a few advanced features that will simplify creation of templates.**
+**Mustachio is a an extremely lightweight language for creating templated text content. Mustachio has its roots with [Mustache](https://mustache.github.io/), but includes a few advanced that make the language even more powerful.**
 
 _Here's everything you need to know about the language:_
 
