@@ -2,9 +2,9 @@
 
 **Mustachio is a an extremely lightweight language for creating templated text content. Mustachio has its roots with [Mustache](https://mustache.github.io/), but includes a few advanced that make the language even more powerful.**
 
-_Here's everything you need to know about the language:_
+_Here's everything you need to know about the language._
 
-Variable Interpolation:
+### Variable Interpolation:
 
 "Variable Interpolation" is the heart and soul of any templating language. 
 
