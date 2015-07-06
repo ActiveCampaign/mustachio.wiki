@@ -91,17 +91,19 @@ If we've scoped our template to a property of a model, we may want to "reach up"
 
 We can use a special interpolation syntax to do this without needing to repeat the values in our template model:
 
+```mustache
 <ul>
-{{each employees}}
-<li>{{name}} works for: {{../company_name}}</li>
-{{/each}}
+   {{each employees}}
+      <li>{{name}} works for: {{../company_name}}</li>
+    {{/each}}
 </ul>
+```mustache
 
 Note the `../` in the template, which just means "go up one level" in my template model and look for the property name that follows. You can go up as many levels in your model as needed by including `../` multiple times at the start of your `{{ ... }}` section.
 
 ### Advanced Value Handling
 
-Mustachio is permissive about missing values in your models. If you scope to a property that does not exist, Mustachio will skip that section. In this way, you can build templates that do not require if/else logic. 
+Mustachio is permissive about missing values in your models. If you scope to a property that does not exist, Mustachio will skip that section. In this way, you can build templates that do not require if/else logic.
 
 To show this, let's use the following model:
 
@@ -133,12 +135,12 @@ When we use Mustachio we will produce the following HTML:
 
 ```html
 <ul>
-<li>Wile E. Coyote works for: ACME Rockets, Inc. as a Quality Assurance Tester</li>
-<li>Road Runner works for: ACME Rockets, Inc.</li>
+    <li>Wile E. Coyote works for: ACME Rockets, Inc. as a Quality Assurance Tester</li>
+    <li>Road Runner works for: ACME Rockets, Inc.</li>
 </ul>
 ```
 
-Note that because Road Runner doesn't have a 'position' property, " as a..." is omitted from the output. Also note that we can use "." in the Variable Interpolation to reference the model object in the {{#position}} scoped block. 
+Note that because Road Runner doesn't have a 'position' property, " as a..." is omitted from the output. Also note that we can use "." in the Variable Interpolation to reference the model object in the `{{#position}}` scoped block. 
 
 ### Inverted Groups (or, how to make Placeholders)
 
@@ -156,6 +158,45 @@ Mustachio will skip anything in a template that reference a value that is null, 
 </ul>
 ```
 
-In the above example, if years_employed is not specified in our template model, and so therefore, "since who knows when?" will be rendered.
+In the above example, if `years_employed` is not specified in our template model, and so therefore, `since who knows when?` will be rendered.
 
 Inverted Groups are a powerful way to provide placeholder text when information is not available, or not applicable.
+
+### Content Safety:
+
+Normally, the information you want to include in a template will simple be scalar values, these values typically lack html markup, and are safe to render to browsers as-is. However, if you accept content from untrusted sources that you wish to embed, it's possible that this content could contain unsafe values that could lead to issues when rendered and served in a browser. This is a common Cross-site scripting attack, and Mustachio is safe by default:
+
+Let's take this model:
+
+```json
+{
+   "user_submitted_content" : "<script>$.sendUserPasswordToUntrustedWebsite();</script>"
+}
+```
+
+And this template:
+
+```mustache
+<div class="user_comment">{{user_submitted_content}}</div>
+```
+
+Mustachio automatically HTML encodes the values that it interpolates, so that, while producing "ugly" content, the output is rendered harmless:
+
+```html
+<div class="user_comment">&lt;script&gt;$.sendUserPasswordToUntrustedWebsite();&lt;/script&gt;</div>
+```
+
+If you need to opt-out of this behavior, Mustachio provides two syntaxes to accomplish this:
+
+```mustache
+{{{ user_submitted_content }}}
+```
+
+and
+
+```mustache
+{{& user_submitted_content }}
+```
+
+**Remember that not escaping content creates a security risk if you'll be presenting the template's output in a browser.**
+
