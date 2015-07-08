@@ -1,6 +1,6 @@
 This is not meant to be an exhaustive performance analysis of Mustachio, just a general benchmark to understand the runtime performance characteristics of the parsing/rendering processes:
 
-| Variation | Time/Run| Runs | Model Depth | Substitution Count | Parse Time | Render Time | Total Time |
+| Variation | Time/Run| Runs | Model Depth | Substitution Count | Template Size |Parse Time | Render Time | Total Time |
 |----- |-----| -----:|-----:|-----:|-----:|-----:|-----:|-----:|
 |Model Depth| 0.332ms| 5000x| 5| 10| 30000| 00:00:01.1496600| 00:00:00.5104096| 00:00:01.6600761|
 |Model Depth| 0.5276ms| 5000x| 10| 10| 30000| 00:00:01.9812569| 00:00:00.6573463| 00:00:02.6386118|
