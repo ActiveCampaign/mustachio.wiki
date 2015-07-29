@@ -97,7 +97,7 @@ We can use a special interpolation syntax to do this without needing to repeat t
       <li>{{name}} works for: {{../company_name}}</li>
     {{/each}}
 </ul>
-```mustache
+```
 
 Note the `../` in the template, which just means "go up one level" in my template model and look for the property name that follows. You can go up as many levels in your model as needed by including `../` multiple times at the start of your `{{ ... }}` section.
 
