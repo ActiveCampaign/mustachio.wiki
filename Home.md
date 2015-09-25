@@ -122,9 +122,9 @@ And we update the template:
 
 ```html
 <ul>
-    {{each employees}}
+    {{#each employees}}
         <li>
-            {{name}} works for: {{../company_name}}
+            {{name}} works for: {{../../company_name}}
             {{#position}}as a {{.}}{{/position}}
         </li>
     {{/each}}
@@ -148,9 +148,9 @@ Mustachio will skip anything in a template that reference a value that is null, 
 
 ```mustache
 <ul>
-{{each employees}}
+{{#each employees}}
     <li>
-        {{name}} works for: {{../company_name}}
+        {{name}} works for: {{../../company_name}}
         {{#position}} as a {{.}}{{/position}}
         {{^ years_employed}}since who knows when?{{/years_employed}}
     </li>
