@@ -1,4 +1,3 @@
-### Where's my `if` syntax?
 You might have noticed, Mustachio doesn't have any `if-else` syntax built in. This was done deliberately in Mustache, for some good reasons, and we tried to keep Mustachio as close to Mustache as we could.
 
 _Does this mean you can't show or hide content conditionally? Of course not!_
