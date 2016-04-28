@@ -1,10 +1,8 @@
 You might have noticed, Mustachio doesn't have any `if-else` syntax built in. This was done deliberately in Mustache, for some good reasons, and we tried to keep Mustachio as close to Mustache as we could.
 
-_Does this mean you can't show or hide content conditionally? Of course not!_
+> Does this mean you can't show or hide content conditionally?
 
-Mustache and Mustachio allow you a great amount of flexibility, but the flow control is more "declarative" than "imperative." 
-
-So what does this mean?
+Of course not! Mustache and Mustachio allow you a great amount of flexibility, but the flow control is more "declarative" than "imperative." So what does this mean?
 
 #### Testing for Existence
 
