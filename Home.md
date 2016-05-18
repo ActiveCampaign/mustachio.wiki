@@ -95,7 +95,7 @@ We can use a special interpolation syntax to do this without needing to repeat t
 <ul>
    {{each employees}}
       <li>{{name}} works for: {{../company_name}}</li>
-    {{/each}}
+   {{/each}}
 </ul>
 ```
 
