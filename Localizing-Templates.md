@@ -28,4 +28,6 @@ The template would produce the following result:
 </html>
 ```
 
-Note that the presence of the "spanish" property is not necessary. Many templates require only small modifications to their content for them to be properly localized, but this same technique could be used to create a large block of localized content for each target language. Additionally, using our advanced scoping features `../`, it's possible to navigate up and around the template model for more complex scenarios.
+Note that the presence of the "spanish" property is not necessary. 
+
+Many templates require only small modifications to their content for them to be properly localized, but this same technique could be used to create a large block of localized content for each target language. Additionally, using our advanced scoping features `../`, it's possible to navigate up and around the template model for more complex scenarios.
