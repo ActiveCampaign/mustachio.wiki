@@ -65,7 +65,7 @@ And this template:
 {{#each employees}}
 <li>{{ name }}</li>
 {{/each}}
-<ul>
+</ul>
 ```
 
 Mustachio will combine these and produce the following HTML:
@@ -94,7 +94,7 @@ We can use a special interpolation syntax to do this without needing to repeat t
 ```mustache
 <ul>
    {{each employees}}
-      <li>{{name}} works for: {{../company_name}}</li>
+      <li>{{name}} works for: {{../../company_name}}</li>
    {{/each}}
 </ul>
 ```
